@@ -4,6 +4,16 @@
 
 We designed a time-to-digital converter in Cadence Virtuoso to represent the interval between a start edge and a stop edge. A 20-bit counter tracks whole clock cycles. A separate path captures the state of a delay chain and encodes it into a five-bit word.
 
+[Download the Cadence source archive](cadence-source.zip) · [Setup and missing dependencies](CADENCE.md) · [SHA-256 checksums](SHA256SUMS)
+
+## Native design files
+
+The archive contains **16 schematics, 10 symbols and two physical views**. Start with `TDC/TDC/schematic` and the `TDC/TDC_test/schematic` testbench. The transistor schematics reference the Cadence `gpdk180` library. The physical views belong to the separate 8-to-3 encoder.
+
+**Before simulation**, restore the missing `counter/counter/symbol` view and configure the local device models. The [setup guide](CADENCE.md) lists the available cells and external libraries.
+
+## Transient response
+
 ![Cadence Spectre transient response showing start, stop and counter signals](figures/start-stop.jpg)
 
 *Figure 12 · Start and stop inputs appear at the bottom. The counter outputs above them use different vertical scales. Open the [full-size trace](figures/start-stop.jpg) to inspect each axis.*
@@ -35,4 +45,4 @@ A 16-input thermometer code can represent 17 ideal states, from zero through six
 
 The seven figures come from Chapter 4 of our report, *Time To Digital Converter*, pages 17 to 23. The project was supervised by Prof. Purvi Patel in the Department of Electronics and Communication Engineering at Nirma University.
 
-This repository documents the original design and transient simulation. It contains selected figures only. The native Cadence libraries, device models and raw waveforms are unavailable here. The report does not establish a measured timing resolution, process node or silicon performance.
+The archived transient plots document the original simulation. The native files have been checked against the supplied archive. No new Virtuoso or Spectre run has been performed. The report does not establish an achieved timing resolution or measured silicon performance.
